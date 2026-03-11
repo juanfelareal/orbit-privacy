@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1600px;
+      height: 900px;
+      background: #0D1B2A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Radial gradient overlay */
+    .bg-gradient {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(74,222,128,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(59,130,246,0.06) 0%, transparent 50%);
+    }
+
+    /* Grid pattern */
+    .grid-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      height: 100%;
+      padding: 80px;
+      gap: 60px;
+    }
+
+    /* Left side - text */
+    .left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(74,222,128,0.1);
+      border: 1px solid rgba(74,222,128,0.2);
+      color: #4ADE80;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 50px;
+      margin-bottom: 32px;
+      width: fit-content;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      background: #4ADE80;
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: 56px;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -2.5px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: #4ADE80;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.5;
+      max-width: 420px;
+    }
+
+    .features {
+      display: flex;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .feature-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: #4ADE80;
+    }
+
+    /* Right side - dashboard mockup */
+    .right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dashboard {
+      width: 580px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1);
+      overflow: hidden;
+      transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+    }
+
+    .dash-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dash-logo {
+      width: 32px;
+      height: 32px;
+      background: #1a1a2e;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dash-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .dash-sub {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .dash-body {
+      padding: 20px 24px 24px;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-top: 4px;
+      letter-spacing: -1px;
+    }
+
+    .kpi-value.green { color: #10b981; }
+
+    .kpi-change {
+      font-size: 10px;
+      color: #10b981;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .chart-section {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .chart-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 12px;
+    }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 80px;
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      position: relative;
+    }
+
+    .bar-shopify { background: #96bf48; }
+    .bar-meta { background: #4267B2; }
+    .bar-google { background: #ea4335; }
+
+    .chart-legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .by-lareal {
+      position: absolute;
+      bottom: 32px;
+      left: 80px;
+      color: rgba(255,255,255,0.25);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .by-lareal strong {
+      color: rgba(255,255,255,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="grid-pattern"></div>
+
+  <div class="container">
+    <div class="left">
+      <div class="badge">
+        <div class="badge-dot"></div>
+        Shopify App
+      </div>
+      <h1>Métricas de<br><span>Shopify</span> en<br>un solo lugar</h1>
+      <p class="subtitle">Conecta las tiendas de tus clientes y visualiza ventas, pedidos y atribución por canal en tiempo real.</p>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          </div>
+          Reportes
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          Atribución
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          Tiempo Real
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="dashboard">
+        <div class="dash-header">
+          <div class="dash-logo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <div class="dash-title">Orbit Dashboard</div>
+            <div class="dash-sub">Kryolan Colombia • Marzo 2026</div>
+          </div>
+        </div>
+        <div class="dash-body">
+          <div class="kpi-row">
+            <div class="kpi">
+              <div class="kpi-label">Ingresos</div>
+              <div class="kpi-value green">$24.8M</div>
+              <div class="kpi-change">↑ 18% vs mes ant.</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Pedidos</div>
+              <div class="kpi-value">342</div>
+              <div class="kpi-change">↑ 12%</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">AOV</div>
+              <div class="kpi-value">$72.5K</div>
+              <div class="kpi-change">↑ 5%</div>
+            </div>
+          </div>
+          <div class="chart-section">
+            <div class="chart-title">Ventas por Canal — Últimos 7 días</div>
+            <div class="bars">
+              <div class="bar bar-shopify" style="height:75%"></div>
+              <div class="bar bar-meta" style="height:55%"></div>
+              <div class="bar bar-shopify" style="height:85%"></div>
+              <div class="bar bar-meta" style="height:40%"></div>
+              <div class="bar bar-google" style="height:30%"></div>
+              <div class="bar bar-shopify" style="height:90%"></div>
+              <div class="bar bar-meta" style="height:65%"></div>
+              <div class="bar bar-shopify" style="height:70%"></div>
+              <div class="bar bar-google" style="height:25%"></div>
+              <div class="bar bar-meta" style="height:50%"></div>
+              <div class="bar bar-shopify" style="height:80%"></div>
+              <div class="bar bar-meta" style="height:45%"></div>
+              <div class="bar bar-google" style="height:35%"></div>
+              <div class="bar bar-shopify" style="height:95%"></div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#96bf48"></div> Shopify</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#4267B2"></div> Meta Ads</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#ea4335"></div> Google</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="by-lareal">by <strong>LA REAL</strong> Marketing</div>
+</body>
+</html>
